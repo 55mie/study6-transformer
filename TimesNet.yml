@@ -1,0 +1,50 @@
+#data
+# data_path: /media/sda5/xsh-workspace/sepsis/compare_method/ours/data/output/mimic/Use_72_hours_predict_intime_plus_7_days_for_24_hours_before_end_0.8.pkl
+# data_path: /media/sda5/xsh-workspace/sepsis/compare_method/ours/data/output/zjhosp/Use_72_hours_predict_intime_plus_7_days_for_24_hours_before_end_0.8.pkl
+data_set: mimic #zjhosp  #mimic
+consider_hours: 72
+target_days: 7
+timeliness: 24
+missing_throshold: 0.8
+shift: False
+all_include: True
+attribute_naem: [po2, pco2, baseexcess, lactate, ph, hematocrit, hemoglobin, wbc, platelet, rdw, albumin, aniongap, bicarbonate, bun, calcium, chloride, creatinine, glucose, sodium, potassium, pt, ptt, inr, alt, alp, ast, bilirubin_total, ld_ldh, gcs, sofa, heart_rate, sbp, dbp, mbp, resp_rate, temperature, dopamine, epinephrine, norepinephrine, phenylephrine, vasopressin, dobutamine, milrinone]
+z_normalize: 01Norm
+#model
+model_name: TimesNet  #lstm #GRU-D  #transformer
+enc_in: 43
+num_class: 2
+e_layers: 2
+d_model: 16
+d_ff: 16
+top_k: 3
+num_kernels: 6
+embed: 'timeF'
+freq: 'h'
+dropout: 0.1
+# gender_size:  2
+# race_size: 33
+
+#experiment
+batch_size: 16
+num_workers: 10
+loss_fn: focal_loss
+metrics: [mcc, accuracy, auroc]
+observe: auroc
+early_stop: 10
+lower_is_better: False
+max_epochs: 30
+lr: 0.0001
+weight_decay: 0.0
+optimizer: Adam
+# valid_time: 72
+# only_test: False
+
+#runtime
+
+num_runs: 10
+base_seed: 2021
+output_dir: /media/sda5/xsh-workspace/sepsis/compare_method/ours/experiment/study6/output
+# pretrained: /media/sda5/xsh-workspace/sepsis/compare_method/ours/output/transformer_mimic_72/20250617T191423
+pretrained: None
+resume: None
